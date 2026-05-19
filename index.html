@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karachi Flavors — Authentic Pakistani Cuisine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4a853;
+      --gold-light: #f0d78c;
+      --coral: #e85d4c;
+      --coral-dark: #c94a3b;
+      --teal: #2a9d8f;
+      --teal-dark: #1f7a6f;
+      --purple: #6b4c9a;
+      --cream: #faf6f0;
+      --dark: #1a1512;
+      --dark-soft: #2d2620;
+      --text: #3d3530;
+      --text-light: #6b635c;
+      --shadow: 0 10px 40px rgba(26, 21, 18, 0.12);
+      --shadow-lg: 0 20px 60px rgba(26, 21, 18, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(26, 21, 18, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      padding: 0.75rem 2rem;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .logo span {
+      color: var(--coral);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--coral));
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .menu-toggle span {
+      width: 28px;
+      height: 2px;
+      background: var(--gold-light);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(26, 21, 18, 0.8) 0%, rgba(1, 65, 28, 0.55) 50%, rgba(232, 93, 76, 0.35) 100%),
+        url('https://images.unsplash.com/photo-1640542509430-f529fdfce835?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 20%, rgba(212, 168, 83, 0.2) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, rgba(42, 157, 143, 0.15) 0%, transparent 50%);
+      animation: pulseGlow 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      background: rgba(212, 168, 83, 0.25);
+      border: 1px solid rgba(212, 168, 83, 0.5);
+      border-radius: 50px;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeInDown 1s ease 0.2s both;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: rgba(250, 246, 240, 0.9);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+      animation: fadeInUp 1s ease 0.6s both;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 1s ease 0.8s both;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+      color: white;
+      box-shadow: 0 8px 30px rgba(232, 93, 76, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(232, 93, 76, 0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--cream);
+      border: 2px solid rgba(250, 246, 240, 0.6);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(250, 246, 240, 0.1);
+      border-color: var(--gold-light);
+      transform: translateY(-3px);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s ease infinite;
+    }
+
+    .scroll-indicator span {
+      display: block;
+      width: 24px;
+      height: 40px;
+      border: 2px solid rgba(250, 246, 240, 0.5);
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .scroll-indicator span::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 8px;
+      background: var(--gold-light);
+      border-radius: 2px;
+      animation: scrollDot 2s ease infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    @keyframes scrollDot {
+      0% { opacity: 1; top: 8px; }
+      100% { opacity: 0; top: 20px; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Sections */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--coral);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-light);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* Menu */
+    #menu {
+      background: linear-gradient(180deg, var(--cream) 0%, #fff8f0 100%);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .menu-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .menu-card-image {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .menu-card-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26, 21, 18, 0.3), transparent);
+    }
+
+    .menu-card-body {
+      padding: 1.5rem;
+    }
+
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-card h3 {
+      font-size: 1.5rem;
+      color: var(--dark);
+    }
+
+    .menu-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--coral);
+      white-space: nowrap;
+    }
+
+    .menu-card p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .menu-tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      background: linear-gradient(135deg, rgba(42, 157, 143, 0.15), rgba(107, 76, 154, 0.1));
+      color: var(--teal-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* About */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+    }
+
+    .about-image {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .about-image.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--gold), var(--coral));
+      border-radius: 50%;
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    .about-content {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+    }
+
+    .about-content.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .about-content h2 {
+      font-size: clamp(2.25rem, 4vw, 3rem);
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-content p {
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--coral);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Contact */
+    #contact {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-soft) 50%, #3d2f4a 100%);
+      border-radius: 32px;
+      margin: 2rem auto 4rem;
+      max-width: calc(1200px - 4rem);
+      padding: 5rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(212, 168, 83, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    #contact .section-header h2,
+    #contact .section-header p {
+      color: var(--cream);
+    }
+
+    #contact .section-label {
+      color: var(--gold-light);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.3s ease, background 0.3s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .contact-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1.25rem;
+      background: linear-gradient(135deg, var(--coral), var(--purple));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .contact-card h3 {
+      color: var(--gold-light);
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-card p,
+    .contact-card a {
+      color: rgba(250, 246, 240, 0.85);
+      line-height: 1.6;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-card a:hover {
+      color: var(--gold-light);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--dark);
+      color: rgba(250, 246, 240, 0.6);
+      font-size: 0.9rem;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      #about {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--dark);
+        padding: 5rem 2rem 2rem;
+        transition: right 0.4s ease;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
+      }
+
+      nav.active {
+        right: 0;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      nav a {
+        font-size: 1.1rem;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .about-stats {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <a href="#" class="logo">Karachi <span>Flavors</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-badge">Authentic Pakistani Cuisine</span>
+      <h1>Taste the <em>Spirit</em> of Karachi</h1>
+      <p class="hero-tagline">
+        From sizzling karahi to fragrant biryani — bold spices, rich traditions,
+        and the true flavors of Pakistan on every plate.
+      </p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+        <a href="#contact" class="btn btn-secondary">Reserve a Table</a>
+      </div>
+    </div>
+    <div class="scroll-indicator" aria-hidden="true">
+      <span></span>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="section-header">
+      <span class="section-label">Our Menu</span>
+      <h2>Our Pakistani Specialties</h2>
+      <p>Classic Karachi-style recipes made with aromatic spices, slow-cooked meats, and time-honored tradition.</p>
+    </div>
+    <div class="menu-grid">
+      <article class="menu-card" data-delay="0">
+        <div class="menu-card-image" style="background-image: url('https://images.unsplash.com/photo-1559528896-c5310744cce8?auto=format&fit=crop&w=800&q=85')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3>Chicken Biryani</h3>
+            <span class="menu-price">$16</span>
+          </div>
+          <p>Fragrant basmati rice layered with tender chicken, saffron, fried onions, and Karachi spices.</p>
+          <span class="menu-tag">House Specialty</span>
+        </div>
+      </article>
+      <article class="menu-card" data-delay="100">
+        <div class="menu-card-image" style="background-image: url('https://images.unsplash.com/photo-1694579740719-0e601c5d2437?auto=format&fit=crop&w=800&q=85')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3>Chicken Karahi</h3>
+            <span class="menu-price">$18</span>
+          </div>
+          <p>Wok-seared chicken in tomato, ginger, and green chili — served sizzling with naan.</p>
+          <span class="menu-tag">Best Seller</span>
+        </div>
+      </article>
+      <article class="menu-card" data-delay="200">
+        <div class="menu-card-image" style="background-image: url('https://images.unsplash.com/photo-1769681375998-1b231dcbe363?auto=format&fit=crop&w=800&q=85')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3>Nihari</h3>
+            <span class="menu-price">$15</span>
+          </div>
+          <p>Slow-cooked beef stew with warming spices, garnished with ginger, lemon, and fresh coriander.</p>
+          <span class="menu-tag">Breakfast Classic</span>
+        </div>
+      </article>
+      <article class="menu-card" data-delay="300">
+        <div class="menu-card-image" style="background-image: url('https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=85')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3>Seekh Kebab</h3>
+            <span class="menu-price">$14</span>
+          </div>
+          <p>Minced beef and lamb skewers, charcoal-grilled with herbs and served with mint chutney.</p>
+          <span class="menu-tag">Grilled</span>
+        </div>
+      </article>
+      <article class="menu-card" data-delay="400">
+        <div class="menu-card-image" style="background-image: url('https://images.unsplash.com/photo-1512010151537-2cf5c638ad51?auto=format&fit=crop&w=800&q=85')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3>Haleem</h3>
+            <span class="menu-price">$13</span>
+          </div>
+          <p>Hearty blend of lentils, wheat, and slow-stewed beef — topped with fried onions and lemon.</p>
+          <span class="menu-tag">Ramadan Favorite</span>
+        </div>
+      </article>
+      <article class="menu-card" data-delay="500">
+        <div class="menu-card-image" style="background-image: url('https://images.unsplash.com/photo-1593701461250-d7b22dfd3a77?auto=format&fit=crop&w=800&q=85')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3>Gulab Jamun</h3>
+            <span class="menu-price">$8</span>
+          </div>
+          <p>Soft milk dumplings soaked in rose-cardamom syrup — a beloved Pakistani dessert.</p>
+          <span class="menu-tag">Dessert</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=85" alt="Pakistani dishes served at Karachi Flavors" loading="lazy">
+    </div>
+    <div class="about-content">
+      <span class="section-label">Our Story</span>
+      <h2>Bringing Karachi to Your Table</h2>
+      <p>
+        Karachi Flavors was founded with one mission: to serve authentic Pakistani
+        food the way it is made back home. Our recipes come from the bustling streets
+        and family kitchens of Karachi — rich, bold, and full of heart.
+      </p>
+      <p>
+        From dawn Nihari to late-night biryani, every dish is prepared with traditional
+        spices and techniques passed down through generations. Whether you grew up in
+        Pakistan or are discovering these flavors for the first time, you are family here.
+      </p>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-number" data-target="15">0</span>
+          <span class="stat-label">Traditional Recipes</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-target="30">0</span>
+          <span class="stat-label">Menu Items</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-target="8">0</span>
+          <span class="stat-label">Years Serving</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-header">
+      <span class="section-label">Get in Touch</span>
+      <h2>Visit Us Today</h2>
+      <p>We'd love to welcome you. Reserve your table or stop by for a memorable meal.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card" data-delay="0">
+        <div class="contact-icon">📍</div>
+        <h3>Address</h3>
+        <p>45 Burns Road Street<br>Saddar, Karachi<br>Karachi, Pakistan 74400</p>
+      </div>
+      <div class="contact-card" data-delay="100">
+        <div class="contact-icon">📞</div>
+        <h3>Phone</h3>
+        <p><a href="tel:+922112345678">+92 21 1234 5678</a></p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Daily: 12pm – 12am</p>
+      </div>
+      <div class="contact-card" data-delay="200">
+        <div class="contact-icon">✉️</div>
+        <h3>Email</h3>
+        <p><a href="mailto:hello@karachiflavors.com">hello@karachiflavors.com</a></p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Reservations welcome</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 <span>Karachi Flavors</span>. Authentic Pakistani cuisine, made with love.</p>
+  </footer>
+
+  <script>
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('nav');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      nav.classList.toggle('active');
+    });
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        nav.classList.remove('active');
+      });
+    });
+
+    // Scroll reveal animations
+    const observerOptions = {
+      threshold: 0.15,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.dataset.delay || 0;
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, delay);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.menu-card, .contact-card').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    const aboutObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.about-image, .about-content').forEach(el => {
+      aboutObserver.observe(el);
+    });
+
+    // Animated counter for stats
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          const duration = 2000;
+          const start = performance.now();
+
+          function updateCounter(currentTime) {
+            const elapsed = currentTime - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(eased * target);
+            if (progress < 1) {
+              requestAnimationFrame(updateCounter);
+            } else {
+              el.textContent = target + (target === 15 || target === 30 ? '+' : '');
+            }
+          }
+
+          requestAnimationFrame(updateCounter);
+          statObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-number').forEach(el => {
+      statObserver.observe(el);
+    });
+
+    // Smooth active nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.pageYOffset;
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.offsetHeight;
+        const sectionId = section.getAttribute('id');
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          document.querySelectorAll('nav a').forEach(link => {
+            link.style.color = link.getAttribute('href') === `#${sectionId}`
+              ? 'var(--gold-light)'
+              : '';
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
